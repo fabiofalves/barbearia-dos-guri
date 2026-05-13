@@ -8,6 +8,8 @@ class BarbeariadosguriApplicationTests {
 
 	@Test
 	void contextLoads() {
+
+
 	}
 
 }
