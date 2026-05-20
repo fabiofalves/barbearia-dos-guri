@@ -54,4 +54,25 @@ public class ClienteService {
         }
     }
 
+    public void atualizarCliente(Long id, Cliente request){
+        try{
+            Cliente clienteExistente = clienteRepository.findById(id).orElse(null);
+            if (clienteExistente != null) {
+                clienteExistente.setNome(request.getNome());
+                clienteExistente.setEmail(request.getEmail());
+                clienteExistente.setTelefone(request.getTelefone());
+                clienteRepository.save(clienteExistente);
+                System.out.println("Cliente atualizado com sucesso: " + clienteExistente.getNome());
+            } else {
+                System.out.println("Cliente não encontrado para atualização: ID " + id);
+            }
+        }
+        catch (Exception e){
+            System.out.println("Erro ao atualizar cliente: " + e.getMessage());
+        }
+        finally {
+            System.out.println("Operação de atualização de cliente finalizada.");
+        }
+    }
+
 }
