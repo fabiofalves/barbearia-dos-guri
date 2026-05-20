@@ -26,7 +26,7 @@ public class ProfissionalController {
 
     @GetMapping(value = "{id}")
     @ResponseStatus(value = HttpStatus.OK)
-    public Profissional obterProfissionalPorId(Long id){
+    public Profissional obterProfissionalPorId(@PathVariable Long id){
         return profissionalService.buscarProfissionalPorId(id);
     }
 
