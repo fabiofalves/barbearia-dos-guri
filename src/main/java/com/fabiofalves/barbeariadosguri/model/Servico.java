@@ -1,5 +1,6 @@
 package com.fabiofalves.barbeariadosguri.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -29,6 +30,7 @@ public class Servico {
     private Integer duracao;
 
     @OneToMany(mappedBy = "servico")
+    @JsonIgnore
     private List<AgendamentoServico> agendamentos = new ArrayList<>();
 
     public Long getId() {
