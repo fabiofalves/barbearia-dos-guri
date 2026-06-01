@@ -75,4 +75,21 @@ public class ClienteService {
         }
     }
 
+    public void deletarCliente(Long id){
+        try{
+            if (clienteRepository.existsById(id)) {
+                clienteRepository.deleteById(id);
+                System.out.println("Cliente deletado com sucesso: ID " + id);
+            } else {
+                System.out.println("Cliente não encontrado para deleção: ID " + id);
+            }
+        }
+        catch (Exception e){
+            System.out.println("Erro ao deletar cliente: " + e.getMessage());
+        }
+        finally {
+            System.out.println("Operação de deleção de cliente finalizada.");
+        }
+    }
+
 }

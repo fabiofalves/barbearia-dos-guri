@@ -117,7 +117,7 @@ public class AgendamentoService {
         }
     }
 
-    public void excluirAgendamento(Long id){
+    public void deletarAgendamento(Long id){
         try{
             if(agendamentoRepository.existsById(id)){
                 agendamentoRepository.deleteById(id);

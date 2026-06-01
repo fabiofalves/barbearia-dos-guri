@@ -48,8 +48,8 @@ public class AgendamentoController {
     }
 
     @DeleteMapping("/{id}")
-    public void excluirAgendamento(@PathVariable Long id) {
-        agendamentoService.excluirAgendamento(id);
+    public void deletarAgendamento(@PathVariable Long id) {
+        agendamentoService.deletarAgendamento(id);
     }
 
     @GetMapping("/todos")

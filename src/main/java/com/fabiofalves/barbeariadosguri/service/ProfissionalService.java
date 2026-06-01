@@ -67,4 +67,19 @@ public class ProfissionalService {
             System.out.println("Operação de atualização de profissional finalizada.");
         }
     }
+
+    public void deletarProfissional(Long id) {
+        try{
+            if (profissionalRepository.existsById(id)) {
+                profissionalRepository.deleteById(id);
+                System.out.println("Profissional deletado com sucesso: ID " + id);
+            } else {
+                System.out.println("Profissional não encontrado para deleção: ID " + id);
+            }
+        } catch (Exception e) {
+            System.out.println("Erro ao deletar profissional: " + e.getMessage());
+        } finally {
+            System.out.println("Operação de deleção de profissional finalizada.");
+        }
+    }
 }
