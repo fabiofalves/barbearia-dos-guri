@@ -47,7 +47,6 @@ public class Agendamento {
     private Profissional profissional;
 
     @OneToMany(mappedBy = "agendamento", cascade = CascadeType.ALL)
-    @JsonIgnore
     private List<AgendamentoServico> servicos;
 
     public Long getId() {

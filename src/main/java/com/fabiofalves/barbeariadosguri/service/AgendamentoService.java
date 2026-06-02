@@ -6,6 +6,7 @@ import com.fabiofalves.barbeariadosguri.model.enums.Status;
 import com.fabiofalves.barbeariadosguri.repository.AgendamentoRepository;
 import com.fabiofalves.barbeariadosguri.repository.AgendamentoServicoRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -27,6 +28,7 @@ public class AgendamentoService {
         this.agendamentoServicoRepository = agendamentoServicoRepository;
     }
 
+    @Transactional
     public void agendar (Long profissionalId, Long clienteId, Long servicoId, String dataHora){
        try{
            if(temErroNaData(dataHora)){

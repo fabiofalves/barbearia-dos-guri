@@ -1,5 +1,6 @@
 package com.fabiofalves.barbeariadosguri.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -25,6 +26,7 @@ public class AgendamentoServico {
 
     @ManyToOne
     @JoinColumn(name = "id_agendamento", referencedColumnName = "id_agendamento")
+    @JsonIgnore
     private Agendamento agendamento;
 
     @ManyToOne
