@@ -1,0 +1,260 @@
+@startuml Barbeariadosguri - Diagrama de Classes
+
+!define ENTITY_COLOR #FFE6E6
+!define ENUM_COLOR #E6F2FF
+!define SERVICE_COLOR #E6FFE6
+
+skinparam classBackgroundColor ENTITY_COLOR
+skinparam classArrowColor #333333
+skinparam classFontStyle bold
+skinparam classAttributeFontSize 10
+skinparam classOperationFontSize 9
+
+package model {
+    enum Status <<enum>> {
+        AGENDADO
+        CANCELADO
+        CONCLUIDO
+    }
+
+    class Cliente {
+        -id: Long
+        -nome: String
+        -email: String
+        -telefone: String
+        --
+        +getId(): Long
+        +setId(Long): void
+        +getNome(): String
+        +setNome(String): void
+        +getEmail(): String
+        +setEmail(String): void
+        +getTelefone(): String
+        +setTelefone(String): void
+        +equals(Object): boolean
+        +hashCode(): int
+    }
+
+    class Profissional {
+        -id: Long
+        -nome: String
+        -email: String
+        -telefone: String
+        -especialidade: String
+        --
+        +getId(): Long
+        +setId(Long): void
+        +getNome(): String
+        +setNome(String): void
+        +getEmail(): String
+        +setEmail(String): void
+        +getTelefone(): String
+        +setTelefone(String): void
+        +getEspecialidade(): String
+        +setEspecialidade(String): void
+        +equals(Object): boolean
+        +hashCode(): int
+    }
+
+    class Servico {
+        -id: Long
+        -nomeServico: String
+        -preco: BigDecimal
+        -duracao: Integer
+        -agendamentos: List<AgendamentoServico>
+        --
+        +getId(): Long
+        +setId(Long): void
+        +getNomeServico(): String
+        +setNomeServico(String): void
+        +getPreco(): BigDecimal
+        +setPreco(BigDecimal): void
+        +getDuracao(): Integer
+        +setDuracao(Integer): void
+        +getAgendamentos(): List
+        +setAgendamentos(List): void
+        +adicionarAgendamento(AgendamentoServico): void
+        +equals(Object): boolean
+        +hashCode(): int
+    }
+
+    class Agendamento {
+        -id: Long
+        -dataHoraAgendamento: LocalDateTime
+        -registroDataHora: LocalDateTime
+        -status: Status
+        -cliente: Cliente
+        -profissional: Profissional
+        -servicos: List<AgendamentoServico>
+        --
+        +getId(): Long
+        +setId(Long): void
+        +getDataHoraAgendamento(): LocalDateTime
+        +setDataHoraAgendamento(LocalDateTime): void
+        +getRegistroDataHora(): LocalDateTime
+        +setRegistroDataHora(LocalDateTime): void
+        +getStatus(): Status
+        +setStatus(Status): void
+        +getCliente(): Cliente
+        +setCliente(Cliente): void
+        +getProfissional(): Profissional
+        +setProfissional(Profissional): void
+        +getServicos(): List
+        +setServicos(List): void
+        +equals(Object): boolean
+        +hashCode(): int
+    }
+
+    class AgendamentoServico {
+        -id: Long
+        -agendamento: Agendamento
+        -servico: Servico
+        -precoTotal: BigDecimal
+        -duracaoTotal: Integer
+        --
+        +getId(): Long
+        +setId(Long): void
+        +getAgendamento(): Agendamento
+        +setAgendamento(Agendamento): void
+        +getServico(): Servico
+        +setServico(Servico): void
+        +getPrecoTotal(): BigDecimal
+        +setPrecoTotal(BigDecimal): void
+        +getDuracaoTotal(): Integer
+        +setDuracaoTotal(Integer): void
+        +calcularValoresBancoAntesDeVoltar(): void
+        +calcularPrecoTotal(): void
+    }
+}
+
+package repository {
+    interface ClienteRepository {
+    }
+    interface ProfissionalRepository {
+    }
+    interface ServicoRepository {
+    }
+    interface AgendamentoRepository {
+    }
+    interface AgendamentoServicoRepository {
+    }
+}
+
+package service {
+    class ClienteService {
+        -clienteRepository: ClienteRepository
+        --
+        +criarCliente(String, String, String): void
+        +obterClientePorId(Long): Cliente
+        +atualizarCliente(Long, String, String, String): void
+        +deletarCliente(Long): void
+        +obterTodosClientes(): List<Cliente>
+    }
+
+    class ProfissionalService {
+        -profissionalRepository: ProfissionalRepository
+        --
+        +criarProfissional(String, String, String, String): void
+        +buscarProfissionalPorId(Long): Profissional
+        +atualizarProfissional(Long, String, String, String, String): void
+        +deletarProfissional(Long): void
+        +listarTodosProfissionais(): List<Profissional>
+    }
+
+    class ServicoService {
+        -servicoRepository: ServicoRepository
+        --
+        +criarServico(String, BigDecimal, Integer): void
+        +buscarServicoPorId(Long): Servico
+        +atualizarServico(Long, String, BigDecimal, Integer): void
+        +deletarServico(Long): void
+        +listarTodosServicos(): List<Servico>
+    }
+
+    class AgendamentoService {
+        -agendamentoRepository: AgendamentoRepository
+        -clienteService: ClienteService
+        -servicoService: ServicoService
+        -profissionalService: ProfissionalService
+        -agendamentoServicoRepository: AgendamentoServicoRepository
+        --
+        +agendar(Long, Long, Long, String): void
+        +obterAgendamentoPorId(Long): Agendamento
+        +cancelarAgendamento(Long): void
+        +concluirAgendamento(Long): void
+        +reagendarAgendamento(Long, String): void
+        +deletarAgendamento(Long): void
+        +obterTodosAgendamentos(): List<Agendamento>
+        +criarAgendamento(Long, Long, Long, String): Agendamento
+        +salvarAgendamentoServico(Agendamento, Long): void
+        +temErroNaData(String): boolean
+    }
+}
+
+package controller {
+    class ClienteController {
+        -clienteService: ClienteService
+        --
+        +criarCliente(Cliente): ResponseEntity
+        +obterClientePorId(Long): ResponseEntity
+        +atualizarCliente(Long, Cliente): ResponseEntity
+        +deletarCliente(Long): ResponseEntity
+        +obterTodosClientes(): ResponseEntity
+    }
+
+    class ProfissionalController {
+        -profissionalService: ProfissionalService
+        --
+        +criarProfissional(Profissional): ResponseEntity
+        +obterProfissionalPorId(Long): ResponseEntity
+        +atualizarProfissional(Long, Profissional): ResponseEntity
+        +deletarProfissional(Long): ResponseEntity
+        +obterTodosProfissionais(): ResponseEntity
+    }
+
+    class ServicoController {
+        -servicoService: ServicoService
+        --
+        +criarServico(Servico): ResponseEntity
+        +obterServicoPorId(Long): ResponseEntity
+        +atualizarServico(Long, Servico): ResponseEntity
+        +deletarServico(Long): ResponseEntity
+        +obterTodosServicos(): ResponseEntity
+    }
+
+    class AgendamentoController {
+        -agendamentoService: AgendamentoService
+        --
+        +agendar(Long, Long, Long, String): ResponseEntity
+        +obterAgendamentoPorId(Long): ResponseEntity
+        +cancelarAgendamento(Long): ResponseEntity
+        +concluirAgendamento(Long): ResponseEntity
+        +reagendarAgendamento(Long, String): ResponseEntity
+        +deletarAgendamento(Long): ResponseEntity
+        +obterTodosAgendamentos(): ResponseEntity
+    }
+}
+
+'Relacionamentos
+Agendamento "1" --> "1" Cliente : cliente
+Agendamento "1" --> "1" Profissional : profissional
+Agendamento "1" --> "0..*" AgendamentoServico : servicos
+Agendamento "0..*" --> "1" Status : status
+
+AgendamentoServico "0..*" --> "1" Servico : servico
+
+ClienteService --> ClienteRepository : usa
+ProfissionalService --> ProfissionalRepository : usa
+ServicoService --> ServicoRepository : usa
+AgendamentoService --> AgendamentoRepository : usa
+AgendamentoService --> AgendamentoServicoRepository : usa
+AgendamentoService --> ClienteService : depende
+AgendamentoService --> ServicoService : depende
+AgendamentoService --> ProfissionalService : depende
+
+ClienteController --> ClienteService : usa
+ProfissionalController --> ProfissionalService : usa
+ServicoController --> ServicoService : usa
+AgendamentoController --> AgendamentoService : usa
+
+@enduml
